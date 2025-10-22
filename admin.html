@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin login</title>
+    <link rel="stylesheet" href="./css/admin.css">
+</head>
+<body>
+    <nav>
+        <h1>Admin panel</h1>
+    </nav>
+        <div class="login-box" id="container">
+            <input type="text" placeholder="Username" id="username">
+            <input type="password" placeholder="Password" id="password">
+            <button onclick="login()">Login</button>
+            <div class="loader-circle-8" id="loading">
+                <svg class="circular" viewbox="25 25 50 50">
+                <circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="5" stroke-miterlimit="10"/>
+                </svg>
+            </div>
+        </div>
+        <div id="content">
+            <div >
+                
+                <h2>Welcome, Admin!</h2>
+                <button onclick="logout()">Logout</button>
+                <button onclick="document.getElementById('additemcontainer').style.display='block';">Add New Food Item</button>
+                <div class="add-item-container" id="additemcontainer">
+                    <span onclick="closeaddnew()">X</span>
+                    <h2>Add New Food Item</h2>
+                    <input type="text" id="fname" placeholder="Food Name">
+                    <input type="text" id="fimage" placeholder="Image URL">
+                    <input type="number" id="fprice" placeholder="Price">
+                    <input type="text" id="fcategory" placeholder="Category">
+                    <button onclick="addItem()">Add Item</button>
+                    <p id="add-status"></p>
+                    <button onclick="closeaddnew()">close</button>
+                </div>
+                
+                <div id="items">
+                    <p id="status-message"></p>
+                </div>
+                <!-- Edit Item Popup -->
+                    <div class="edit-item-container" id="edit-item-container">
+                        <span class="close-btn" onclick="closeEditItem()">X</span>
+                        <h2>Edit Food Item</h2>
+                        <input type="hidden" id="edit-id">
+                        <input type="text" id="edit-fname" placeholder="Food Name">
+                        <input type="text" id="edit-fimage" placeholder="Image URL">
+                        <input type="number" id="edit-fprice" placeholder="Price">
+                        <input type="text" id="edit-fcategory" placeholder="Category">
+                        <button onclick="editItem()">Save Changes</button>
+                        <p id="edit-status"></p>
+                    </div>
+
+                
+            </div>
+            
+        </div>
+    <script src="./scripts/admin.js">
+    </script>
+    
+</body>
+</html>

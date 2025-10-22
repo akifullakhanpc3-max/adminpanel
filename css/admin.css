@@ -1,0 +1,369 @@
+body{
+    margin: 0%;
+    padding: 0%;
+    
+}
+nav{
+    margin-top: 0%;
+    background-color: #232f3e;
+    text-align: center;
+    color: aliceblue;
+}
+nav h1{
+    margin: 0%;
+    padding: 1% 0%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.login-box{
+    display: flex;
+    flex-direction: column;
+    margin:80px auto;
+    padding: 20px 0px;
+    max-width: 400px;
+    border: 2px solid rgba(35, 47, 62, 0.6);
+    box-shadow: 0px 0px 10px rgba(35, 47, 62, 0.6);
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    align-items: center;
+    row-gap: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box input{
+    width: 100%;
+    max-width: 300px;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid rgb(35, 47, 62);
+    border-radius: 5px;
+
+}
+.login-box input:active, .login-box input:focus{
+    outline: none;
+    border-color: rgb(35, 47, 62);
+    box-shadow: 0 0 5px rgba(255, 183, 0, 0.5);
+}
+
+
+.login-box button{
+    padding: 10px 20px;
+    display: block;
+    margin: 0 auto;
+    
+    background-color: #ffa41c;
+    border: none;
+    font-size: 18px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    border-radius: 18px;
+    max-width: 200px;
+    
+}
+.login-box button:hover{
+    background-color: #fd9f13;
+    cursor: pointer;
+}.loader-circle-8 {
+    position: relative;
+    margin: 0 auto;
+    width: 70px;
+}
+.loader-circle-8:before {
+    content: "";
+    display: block;
+    padding-top: 100%;
+}
+.circular {
+    animation: rotate 2s linear infinite;
+    height: 100%;
+    transform-origin: center center;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: auto;
+}
+.path {
+    stroke-dasharray: 1, 200;
+    stroke-dashoffset: 0;
+    animation: dash 1.5s ease-in-out infinite, color 6s ease-in-out infinite;
+    stroke-linecap: round;
+}
+@keyframes rotate {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+@keyframes dash {
+    0% {
+        stroke-dasharray: 1, 200;
+        stroke-dashoffset: 0;
+    }
+    50% {
+        stroke-dasharray: 89, 200;
+        stroke-dashoffset: -35px;
+    }
+    100% {
+        stroke-dasharray: 89, 200;
+        stroke-dashoffset: -124px;
+    }
+}
+@keyframes color {
+    100%, 0% {
+        stroke: #d82929;
+    }
+    40% {
+        stroke: #0057e7;
+    }
+    66% {
+        stroke: #cad829;
+    }
+    80%,
+    90% {
+        stroke: #2844d3;
+    }
+}
+
+/* Container holding all items */
+#items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px; /* spacing between items */
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Each food item card */
+.container-box {
+    background-color: #fff;
+    border: 2px solid rgba(103, 0, 112, 0.3);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    width: 250px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.container-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+}
+
+/* Image */
+.item-image {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Name */
+.item-name {
+    font-size: 18px;
+    margin: 10px 0 5px;
+    color: #670070;
+    font-weight: bold;
+}
+
+/* Price */
+.item-price {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+/* Category */
+.item-category {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+/* Delete button */
+.delete.button {
+    background-color: #ff4d4f;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 15px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.delete.button:hover {
+    background-color: #e63946;
+}
+
+
+/* Container for the button */
+.add-item button {
+    background-color: #670070;      /* Purple color */
+    color: #fff;                     /* White text */
+    border: none;                    /* Remove default border */
+    padding: 10px 25px;              /* Top-bottom 10px, left-right 25px */
+    font-size: 16px;                 /* Text size */
+    font-weight: bold;               /* Bold text */
+    border-radius: 8px;              /* Rounded corners */
+    cursor: pointer;                 /* Pointer cursor on hover */
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth hover effect */
+}
+
+/* Hover effect */
+.add-item button:hover {
+    background-color: #5a0060;       /* Darker purple */
+    transform: translateY(-2px);     /* Slight lift effect */
+}
+
+/* Optional: active/click effect */
+.add-item button:active {
+    transform: translateY(0);        /* Reset on click */
+    background-color: #4a004d;       /* Even darker purple on click */
+}
+.add-item-container {
+    max-width: 400px;
+    margin: 30px auto;
+    padding: 25px;
+    border: 2px solid rgba(103,0,112,0.6);
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(103,0,112,0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    font-family: Arial, sans-serif;
+    background-color: #fff;
+}
+
+.add-item-container h2 {
+    text-align: center;
+    color: #670070;
+}
+
+.add-item-container input {
+    padding: 10px;
+    border: 1px solid #670070;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.add-item-container input:focus {
+    outline: none;
+    box-shadow: 0 0 5px rgba(255, 183, 0, 0.5);
+}
+
+.add-item-container button {
+    padding: 10px 20px;
+    background-color: #ffa41c;
+    border: none;
+    border-radius: 18px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-item-container button:hover {
+    background-color: #fd9f13;
+}
+.edit-item-container {
+    display: none; /* hidden by default */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    border: 2px solid rgba(103,0,112,0.6);
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 0 15px rgba(103,0,112,0.3);
+    z-index: 1000;
+    max-width: 400px;
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    font-family: Arial, sans-serif;
+}
+
+.edit-item-container input {
+    padding: 10px;
+    border: 1px solid #670070;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.edit-item-container input:focus {
+    outline: none;
+    box-shadow: 0 0 5px rgba(255, 183, 0, 0.5);
+}
+
+.edit-item-container button {
+    padding: 10px 20px;
+    background-color: #ffa41c;
+    border: none;
+    border-radius: 18px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.edit-item-container button:hover {
+    background-color: #fd9f13;
+}
+
+/* Container for buttons */
+#content > div > button {
+    padding: 10px 20px;
+    margin: 10px 10px 20px 0;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Logout button */
+#content > div > button:nth-child(2) {
+    background-color: #ff4d4f;
+    color: white;
+}
+
+#content > div > button:nth-child(2):hover {
+    background-color: #e63946;
+}
+
+/* Add New Food Item button */
+#content > div > button:nth-child(3) {
+    background-color: #28a745;
+    color: white;
+}
+
+#content > div > button:nth-child(3):hover {
+    background-color: #218838;
+}
+
+/* Close button for Add/Edit popups */
+.add-item-container span,
+.edit-item-container .close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.add-item-container span:hover,
+.edit-item-container .close-btn:hover {
+    color: #ff4d4f;
+}
