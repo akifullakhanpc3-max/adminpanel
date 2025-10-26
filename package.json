@@ -6,11 +6,11 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start": "node server.js"
   },
   "author": "",
   "license": "ISC",
-  "description": "",
   "type": "module",
   "dependencies": {
     "cors": "^2.8.5",
@@ -20,5 +20,7 @@
   },
   "devDependencies": {
     "vite": "^5.1.0"
-  }
+  },
+  "keywords": [],
+  "description": ""
 }

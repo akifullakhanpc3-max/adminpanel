@@ -9,6 +9,7 @@
 <body>
     <nav>
         <h1>Admin panel</h1>
+        <a href="home.html">Home</a>
     </nav>
         <div class="login-box" id="container">
             <input type="text" placeholder="Username" id="username">
@@ -21,45 +22,67 @@
             </div>
         </div>
         <div id="content">
+            
             <div >
                 
                 <h2>Welcome, Admin!</h2>
                 <button onclick="logout()">Logout</button>
-                <button onclick="document.getElementById('additemcontainer').style.display='block';">Add New Food Item</button>
+                <button onclick="document.getElementById('additemcontainer').style.display='block';
+                style='transition: ease-in-out 0.5s;'">Add New Food Item</button>
+                <button onclick="document.getElementById('addcategory').style.display='block';" style="background-color: yellow;">add category</button>
                 <div class="add-item-container" id="additemcontainer">
                     <span onclick="closeaddnew()">X</span>
                     <h2>Add New Food Item</h2>
                     <input type="text" id="fname" placeholder="Food Name">
                     <input type="text" id="fimage" placeholder="Image URL">
                     <input type="number" id="fprice" placeholder="Price">
-                    <input type="text" id="fcategory" placeholder="Category">
+                    <!-- <input type="text" id="fcategory" placeholder="Category"> -->
+                    <select name="category" id="fcategory">
+                        <!-- option will b add through dynamically -->
+                    </select>
                     <button onclick="addItem()">Add Item</button>
                     <p id="add-status"></p>
                     <button onclick="closeaddnew()">close</button>
+                </div>
+                <div class="add-category-container" id="addcategory">
+                    <span onclick="closeitem('addcategory')">X</span>
+                    <h2>Add New Category</h2>
+                    <input type="text" id="cname" placeholder="Category Name">
+                    <input type="text" name="" id="cimage" placeholder="Image URL">
+                    <button onclick="addCategory()">Add Category</button>
+                    <button onclick="closeitem('addcategory')">close</button>
+                    <p id="add-category-status"></p>
+                    
+                    
                 </div>
                 
                 <div id="items">
                     <p id="status-message"></p>
                 </div>
                 <!-- Edit Item Popup -->
-                    <div class="edit-item-container" id="edit-item-container">
-                        <span class="close-btn" onclick="closeEditItem()">X</span>
-                        <h2>Edit Food Item</h2>
-                        <input type="hidden" id="edit-id">
-                        <input type="text" id="edit-fname" placeholder="Food Name">
-                        <input type="text" id="edit-fimage" placeholder="Image URL">
-                        <input type="number" id="edit-fprice" placeholder="Price">
-                        <input type="text" id="edit-fcategory" placeholder="Category">
-                        <button onclick="editItem()">Save Changes</button>
-                        <p id="edit-status"></p>
-                    </div>
-
-                
+                <div class="edit-item-container" id="edit-item-container">
+                    <span class="close-btn" onclick="closeitem('edit-item-container')">X</span>
+                    <h2>Edit Food Item</h2>
+                    <input type="hidden" id="edit-id">
+                    <input type="text" id="edit-fname" placeholder="Food Name">
+                    <input type="text" id="edit-fimage" placeholder="Image URL">
+                    <input type="number" id="edit-fprice" placeholder="Price">
+                    <input type="text" id="edit-fcategory" placeholder="Category">
+                    <button onclick="editItem()">Save Changes</button>
+                    <p id="edit-status"></p>
+                </div>
+               <div class="category-section">
+                <h2>Categories</h2>
+                <div class="category-list-container" id="category-list-container">
+                    <!-- list is dynamically added here -->
+                </div>
+               </div>
             </div>
             
         </div>
     <script src="./scripts/admin.js">
     </script>
+    <script src="./scripts/animation.js"></script>
     
 </body>
 </html>

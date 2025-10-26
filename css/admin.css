@@ -1,25 +1,47 @@
 body{
     margin: 0%;
     padding: 0%;
+    transition:ease-in 0.7s;
+    display: flex;
+    flex-direction: column;
+    font-family : 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     
 }
-nav{
-    margin-top: 0%;
+nav {
+    display: flex;
+    align-items: center;          /* vertically center items */
+    justify-content: space-between; /* logo left, links right */
     background-color: #232f3e;
-    text-align: center;
+    padding: 0.5rem 1rem;
     color: aliceblue;
 }
-nav h1{
-    margin: 0%;
-    padding: 1% 0%;
+
+nav h1 {
+    margin: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    margin-left: 1rem;  /* spacing between links */
+    font-weight: 500;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #232f3e;
+}
+nav a:hover {
+    color: #ffa41c;
+    transition: ease-in 0.3s;
 }
 
 .login-box{
     display: flex;
     flex-direction: column;
+    flex-wrap: wrap;
+    flex: 1;
+
     margin:80px auto;
-    padding: 20px 0px;
+    padding: 20px 10px;
     max-width: 400px;
     border: 2px solid rgba(35, 47, 62, 0.6);
     box-shadow: 0px 0px 10px rgba(35, 47, 62, 0.6);
@@ -32,8 +54,7 @@ nav h1{
 }
 
 .login-box input{
-    width: 100%;
-    max-width: 300px;
+    max-width: 90%;
     padding: 10px;
     font-size: 16px;
     border: 1px solid rgb(35, 47, 62);
@@ -163,6 +184,7 @@ nav h1{
 
 /* Name */
 .item-name {
+    font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     font-size: 18px;
     margin: 10px 0 5px;
     color: #670070;
@@ -171,6 +193,8 @@ nav h1{
 
 /* Price */
 .item-price {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin-bottom: 150px;
     font-size: 16px;
     color: #333;
     margin-bottom: 5px;
@@ -198,7 +222,22 @@ nav h1{
 .delete.button:hover {
     background-color: #e63946;
 }
-
+#edit-button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 15px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-left: 10px;
+}
+#edit-button:hover {
+    background-color: #0056b3;
+    scale: 1.05;
+    transform: translateY(-2px);
+}
 
 /* Container for the button */
 .add-item button {
@@ -236,6 +275,7 @@ nav h1{
     gap: 15px;
     font-family: Arial, sans-serif;
     background-color: #fff;
+    
 }
 
 .add-item-container h2 {
@@ -244,6 +284,7 @@ nav h1{
 }
 
 .add-item-container input {
+    margin: 10px;
     padding: 10px;
     border: 1px solid #670070;
     border-radius: 5px;
@@ -366,4 +407,195 @@ nav h1{
 .add-item-container span:hover,
 .edit-item-container .close-btn:hover {
     color: #ff4d4f;
+}
+
+/* Style the category select dropdown */
+.add-item-container select#fcategory {
+    width: 100%;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    font-weight: 500;
+    background-color: #fff;
+    color: #333;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: border 0.3s, box-shadow 0.3s;
+    appearance: none; /* Remove default arrow */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+}
+
+/* Hover effect */
+.add-item-container select#fcategory:hover {
+    border-color: #4facfe;
+    box-shadow: 0 0 5px rgba(79,172,254,0.5);
+}
+
+/* Focus effect */
+.add-item-container select#fcategory:focus {
+    outline: none;
+    border-color: #00f2fe;
+    box-shadow: 0 0 8px rgba(0,242,254,0.7);
+}
+
+/* Optional: Responsive for smaller screens */
+@media (max-width: 480px) {
+    .add-item-container select#fcategory {
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+}
+/* Container for category list */
+.category-list-container {
+    padding: 20px;
+    max-width: 900px;
+    margin: 30px auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+}
+
+/* Each category card */
+.category-card {
+    background-color: #fff;
+    border: 2px solid rgba(103, 0, 112, 0.3);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    width: 200px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+}
+
+/* Category image */
+.category-card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+/* Category name */
+.category-card p{
+    font-size: 16px;
+    font-weight: bold;
+    color: #670070;
+    margin-bottom: 10px;
+}
+
+/* Delete button */
+.category-card button {
+    background-color: #ff4d4f;
+    color: #fff;
+    border: none;
+    border-radius: 18px;
+    padding: 8px 15px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.category-card button:hover {
+    background-color: #e63946;
+    transform: translateY(-2px);
+}
+
+/* Add Category Modal */
+.add-category-container {
+    max-width: 400px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 25px;
+    border: 2px solid rgba(103,0,112,0.6);
+    border-radius: 10px;
+    background-color: #fff;
+    box-shadow: 0 0 15px rgba(103,0,112,0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 1000;
+}
+
+/* Close button */
+.add-category-container span {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.add-category-container span:hover {
+    color: #ff4d4f;
+    background-color: #ffe5e5;
+}
+
+/* Input fields */
+.add-category-container input {
+    width: 90%;
+    margin: 0 auto 5px;
+    padding: 10px;
+    border: 1px solid #670070;
+    border-radius: 5px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.add-category-container input:focus {
+    outline: none;
+    box-shadow: 0 0 5px rgba(255, 183, 0, 0.5);
+}
+
+/* Add button */
+.add-category-container button {
+    margin: 5px auto;
+    display: block;
+    padding: 10px 20px;
+    background-color: #ffa41c;
+    border: none;
+    border-radius: 18px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.add-category-container button:hover {
+    background-color: #fd9f13;
+    transform: scale(1.05);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .category-card {
+        width: 150px;
+    }
+
+    .add-category-container {
+        width: 90%;
+        padding: 20px;
+    }
+}
+
+.category-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
 }

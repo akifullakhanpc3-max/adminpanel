@@ -16,6 +16,9 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 });
 loading.style.display = 'none';
+window.addEventListener('DOMContentLoaded', () => {
+    loadCategories();
+});
 
 // Login function
 async function login() {
@@ -82,7 +85,7 @@ async function fetchitems(){
                         <h2 class="item-name">${item.fname}</h2>
                         <p class="item-price">Price: ₹ ${item.fprice}</p>
                         <button class="delete button" onclick="deletebutton(${item.id})">delete</button>
-                        <button class="edit button" onclick='openEditItem(${JSON.stringify(item)})'>Edit</button>
+                        <button class="delete button" id='edit-button' onclick='openEditItem(${JSON.stringify(item)})'>Edit</button>
 
                         
                     </div>
@@ -99,7 +102,7 @@ async function fetchitems(){
 // Delete function
 async function deletebutton(id) {
     if (!confirm("Are you sure you want to delete this item?")) return;
-    console.log ("Deleting item with ID:", id);
+    //console.log ("Deleting item with ID:", id);
 
     try {
         const res = await fetch(`http://localhost:3000/deleteitems`, {
@@ -167,11 +170,21 @@ function openEditItem(item) {
     document.getElementById('edit-fcategory').value = item.fcategory;
     document.getElementById('edit-item-container').style.display = 'flex';
 }
-closeEditItem();
-
-function closeEditItem() {
-    document.getElementById('edit-item-container').style.display = 'none';
+function closeitem(containerId) {
+    const element = document.getElementById(containerId);
+    //console.log("Closing container:", containerId);
+    if (element) {
+        element.style.display = 'none';
+    } else {
+        console.warn(`Element with id "${containerId}" not found.`);
+    }
 }
+
+// Usage
+closeitem("edit-item-container");
+closeitem('additemcontainer');
+closeitem('addcategory');
+
 
 async function editItem() {
     const id = document.getElementById('edit-id').value;
@@ -180,7 +193,7 @@ async function editItem() {
     const fprice = document.getElementById('edit-fprice').value;
     const fcategory = document.getElementById('edit-fcategory').value;
     const status = document.getElementById('edit-status');
-    console.log('Editing item ID:', id);
+    //console.log('Editing item ID:', id);
 
     if (!fname || !fimage || !fprice || !fcategory) {
         alert('Please fill all fields!');
@@ -214,3 +227,108 @@ function closeaddnew() {
     document.getElementById('additemcontainer').style.display='none';
 
 }
+async function loadCategories() {
+    try {
+        const res = await fetch("http://localhost:3000/categories");
+        const data = await res.json();
+        let html = '';
+        if (data.success) {
+            const fcategory1 = document.getElementById('fcategory');
+            data.data.forEach(category => {
+                html += `<option name="category">${category.name}</option>`;
+                //console.log(html);
+            });
+            fcategory1.innerHTML = html;
+        } else {
+            console.error('Failed to load categories');
+        }
+    } catch (err) {
+        console.error('Error fetching categories', err);
+    }
+}
+
+// Call this on page load
+
+async function addCategory() {
+    const name = document.getElementById('cname').value;
+    const image = document.getElementById('cimage').value;
+
+    if (!name || !image) {
+        alert('Please fill all fields!');
+        return;
+    }else if(!image.startsWith('http://') && !image.startsWith('https://'||image.length<1000)){
+        alert('url length should be less than 1000 characters or should start with http:// or https://');
+        return;
+    }
+
+    const res= await fetch("http://localhost:3000/addcategory", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, image })
+    });
+    const result = await res.json();
+    //console.log(result);
+    if (result.success) {
+        alert(result.message);
+        document.getElementById('cname').value = '';
+        categorylist(); // refresh list
+    } else {
+        alert(result.message || 'Error adding category!');
+    }
+
+}
+
+async function categorylist() {
+    const categorylist = document.getElementById('category-list-container');
+    const res = await fetch("http://localhost:3000/categories", {
+        method: "GET",
+        headers: { "Content-Type": "application/json" }
+    });
+    const result = await res.json();
+    if (result.success) {
+                
+        let htmlforcategorylist='';
+        //console.log(result.data);
+        result.data.forEach(category => {
+            const categorylist= document.getElementById('category-list-container');
+            htmlforcategorylist += `
+                <div class="category-card">
+                        <p>${category.name}</p>
+                        <button onclick="deleteCategory('${category.name}')">Delete</button>
+                </div>
+                `;
+        });
+        //console.log(htmlforcategorylist);
+        categorylist.innerHTML=htmlforcategorylist;
+    }else{
+        alert("Failed to fetch categories");
+    }
+}
+categorylist();
+
+async function deleteCategory(name) {
+    if (!confirm("Are you sure you want to delete this category?")) return;
+    //console.log ("Deleting category with name:", name);
+
+    try {
+        const res = await fetch(`http://localhost:3000/deletecategory`, {
+            method: "DELETE",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name })
+         });
+        const data = await res.json();
+
+        if (data.success) {
+            alert("Category deleted successfully!");
+            categorylist(); // refresh list
+        } else {
+            alert("Failed to delete category.");
+        }
+    } catch (err) {
+        console.error(err);
+        alert("Server error. Please try again.");
+    }
+}
+
+
+
