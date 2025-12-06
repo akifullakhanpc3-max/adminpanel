@@ -147,5 +147,7 @@ app.delete('/deletecategory', (req, res) => {
         });
     });
 });
-
+app.get('/orders', (req, res) => {
+    res.send('Hotel Management Server is running');
+});
 app.listen(port, () => console.log(`Server running on port ${port}`));

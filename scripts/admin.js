@@ -330,5 +330,31 @@ async function deleteCategory(name) {
     }
 }
 
+function viewOrders() {
+    const items = document.getElementById('items');
+    items.style.display = 'none';
+    async function fetchOrders() {
+        const res = await fetch("http://localhost:3000/orders", {
+            method: "GET",
+            headers: { "Content-Type": "application/json" }
+        });
+        const data = await res.json();
+        data.forEach(el => {
+            items.innerHTML += `
+                <h3>Order ID: ${el.id}</h3>
+                <p>Customer: ${el.customerName}</p>
+                <p>Items: ${el.items.map(item => item.fname).join(', ')}</p>
+                <p>Total Price: ₹ ${el.totalPrice}</p>
+                <p>Status: ${el.status}</p>
+            `;
+            items.appendChild(orderDiv);
+        });
+        items.style.display = '';
+        
+        console.log('dad');
+    }
+    fetchOrders();
+}
+
 
 
